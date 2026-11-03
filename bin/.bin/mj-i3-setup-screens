@@ -1,24 +1,17 @@
 #!/usr/bin/env bash
 
+main="DP-3"  # ultrawide, left
+right="DP-1"
 
-xrandr | grep " connected"
+xrandr --output "$main" --mode 2560x1080 --pos 0x0 --primary --output "$right" --mode 1920x1080 --pos 2560x0
 
-# Example
-# DisplayPort-4 connected 1920x1080+0+0 (normal left inverted right x axis y axis) 598mm x 336mm
-# DisplayPort-5 connected primary 2560x1080+1920+0 (normal left inverted right x axis y axis) 798mm x 334mm
-# DVI-I-2-1 connected 2560x1080+4480+0 (normal left inverted right x axis y axis) 798mm x 334m
-#
-
-left="DisplayPort-4"
-main="DisplayPort-5"
-
-for i in $(echo 6); do
-  echo "Setting workspace $i to output $left"
-  i3-msg "workspace $i; move workspace to output $left" > /dev/null
+# stderr: i3 answers "No output matched" when a workspace is already on the target output
+for i in {1..8}; do
+  i3-msg "workspace number $i; move workspace to output $main" > /dev/null 2>&1
 done
 
-for i in $(echo 1 2 3 4 5 7 8 9 10 2); do
-  echo "Setting workspace $i to output $main"
-  i3-msg "workspace $i; move workspace to output $main" > /dev/null
+for i in {9..14}; do
+  i3-msg "workspace number $i; move workspace to output $right" > /dev/null 2>&1
 done
 
+i3-msg "workspace number 9; workspace number 1" > /dev/null
