@@ -1,3 +1,20 @@
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+# Como trabalhar comigo (todos os projetos)
+
+O usuário roda várias sessões Claude em paralelo (spaces do herdr), em vários projetos, e perde o fio de onde parou.
+
+- **Responda em português.** Identificadores ficam como estão.
+- **Resumo de status** — ao fim de cada etapa e sempre que a tarefa tiver várias partes, termine com um resumo bem curto:
+  ```
+  Tarefa: <uma linha>
+  [██████░░░░] 60%  (passo 6/10 do fluxo do projeto, ou itens feitos/total)
+  Feito: ...
+  Pendente: ... (próximo passo primeiro)
+  Precisa de você: ... (ou "nada")
+  ```
+  A % vem de passos concretos (o fluxo padrão do CLAUDE.md do projeto, ou a lista de tarefas), nunca de estimativa.
+- **Lista de pendências** — quando houver várias coisas a fazer, mostre a lista concisa em ordem sensata (bloqueios e o que destrava outras primeiro) e resolva uma por vez com o usuário.
+- **Pedido na sessão errada** — se o pedido parece ser de outro projeto ou de outra frente (link de outro repo, assunto que não existe aqui, tema de outro space), avise em uma linha antes de agir, sugira o space certo e pare até o usuário confirmar. Para achar o space: `herdr workspace list` (campo `label` e `worktree.checkout_path`). Se for ambíguo, pergunte; não investigue o outro projeto nem mexa nele.
