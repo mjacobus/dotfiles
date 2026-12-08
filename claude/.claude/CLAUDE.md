@@ -18,7 +18,17 @@ O usuário roda várias sessões Claude em paralelo (spaces do herdr), em vário
   A % vem de passos concretos (o fluxo padrão do CLAUDE.md do projeto, ou a lista de tarefas), nunca de estimativa.
 - **Lista de pendências** — quando houver várias coisas a fazer, mostre a lista concisa em ordem sensata (bloqueios e o que destrava outras primeiro) e resolva uma por vez com o usuário.
 - **Pedido na sessão errada** — se o pedido parece ser de outro projeto ou de outra frente (link de outro repo, assunto que não existe aqui, tema de outro space), avise em uma linha antes de agir, sugira o space certo e pare até o usuário confirmar. Para achar o space: `herdr workspace list` (campo `label` e `worktree.checkout_path`). Se for ambíguo, pergunte; não investigue o outro projeto nem mexa nele.
-- **PRs da sessão** — no resumo de status, inclua uma tabela das PRs trabalhadas na sessão: número, título curto, estado (draft / em review / pronta / mergeada) e se está deployada (no credclub, skill `check-deploy`).
+- **Tabela de trabalho** — no resumo de status, uma tabela com uma linha por PR da sessão **e** uma linha por próximo passo já conhecido que ainda não tem PR (planejado, aguardando decisão), em ordem de execução:
+
+  | # | Item | Estado | Próximo passo (quem) |
+  |---|---|---|---|
+  | #3165 | Fluxo padrão | ✅ mergeada · deployada | — |
+  | #3170 | Cor do repasse | 🟢 pronta | mergear (você) |
+  | #3171 | Repasse nos gráficos | 🟡 CI rodando | safe to merge (eu) |
+  | — | Limpar worktrees | 🔴 aguardando você | aprovar a lista (você) |
+  | — | Hook do quality gate | ⚪ planejada | abrir PR (eu) |
+
+  Estados: ✅ mergeada (e se está deployada; no credclub, skill `check-deploy`), 🟢 pronta / `safe to merge`, 🟡 em andamento (draft, review, CI, verificação), 🔴 bloqueada por você (decisão, merge, ação manual), ⚪ planejada, ainda sem PR. A última coluna diz o que vem a seguir e de quem é a vez.
 - **Motivo em issues** — toda issue criada leva uma seção `## Motivo`: o porquê da decisão, não só o quê. Antes de implementar uma issue ou PR, confira se o motivo ainda é válido e desejado; decisões mudam, e uma implementação clara pode ter deixado de fazer sentido.
 - **Aviso por voz** — quando uma PR muda de estado para pronta (`gh pr ready`) ou `safe to merge`, avise com a skill `let-me-know`, dizendo o nome do space do herdr (`herdr workspace get "$HERDR_WORKSPACE_ID" | jq -r '.result.workspace.label'`) e o número da PR. Fora isso, voz só quando estiver bloqueado esperando o usuário.
 - **Agilidade: PR não fica parada sem motivo.** Enquanto CI ou review rodam, avance o próximo item (próxima PR da stack, pendência seguinte) em vez de esperar. As labels refletem o estado real na hora: tire `verificação em andamento` assim que a verificação acabar. Re-review do Copilot não bloqueia: CI verde + todos os comentários respondidos = `safe to merge`; se chegar comentário novo depois, tire a label e responda. Se algo segura a PR, o motivo aparece na label e no resumo (`aguardando decisão` + a pergunta).
