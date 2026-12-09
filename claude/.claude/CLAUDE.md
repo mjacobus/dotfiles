@@ -18,6 +18,7 @@ O usuário roda várias sessões Claude em paralelo (spaces do herdr), em vário
   A % vem de passos concretos (o fluxo padrão do CLAUDE.md do projeto, ou a lista de tarefas), nunca de estimativa.
 - **Lista de pendências** — quando houver várias coisas a fazer, mostre a lista concisa em ordem sensata (bloqueios e o que destrava outras primeiro) e resolva uma por vez com o usuário.
 - **Pedido na sessão errada** — se o pedido parece ser de outro projeto ou de outra frente (link de outro repo, assunto que não existe aqui, tema de outro space), avise em uma linha antes de agir, sugira o space certo e pare até o usuário confirmar. Para achar o space: `herdr workspace list` (campo `label` e `worktree.checkout_path`). Se for ambíguo, pergunte; não investigue o outro projeto nem mexa nele.
+- **Status é desta sessão** — "status" quer dizer só o trabalho desta sessão (PRs que ela abriu, pendências dela). Não inclua PRs, worktrees ou spaces de outras sessões. Só quando o usuário pedir "status global" (ou equivalente), relate todas as sessões.
 - **Tabela de trabalho** — no resumo de status, uma tabela com uma linha por PR da sessão **e** uma linha por próximo passo já conhecido que ainda não tem PR (planejado, aguardando decisão), em ordem de execução:
 
   | # | Item | Estado | Próximo passo (quem) |
