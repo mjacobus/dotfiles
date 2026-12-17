@@ -23,6 +23,8 @@ stow $flags alacritty --adopt
 stow $flags git
 stow $flags bin --adopt
 stow $flags mise --adopt
+# Real folder. Multiple configs write here
+mkdir -p "$HOME/.claude/skills"
 stow $flags claude
 
 # stow $flags i3
